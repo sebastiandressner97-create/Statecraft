@@ -1,10 +1,11 @@
 const el = (id) => document.getElementById(id);
 let state = null,
-  page = "Overview",
+  page = "Map",
   partner,
   metric = "gdp",
   blocked = false;
 const money = (n) =>
+  Math.abs(n) < 0.1 && n !== 0 ? (n < 0 ? "−" : "") + "$" + (Math.abs(n)*1000).toFixed(2) + "M" :
   (n < 0 ? "−" : "") +
   "$" +
   Math.abs(n).toLocaleString("en-US", { maximumFractionDigits: 2 }) +
@@ -46,8 +47,9 @@ el("reset").onclick = () => {
   if (confirm("Start a new game and erase this saved game?")) {
     localStorage.removeItem("statecraft");
     state = null;
+    selected = null;
     partner = null;
-    page = "Overview";
+    page = "Map";
     el("decision").value = "";
     el("storage").textContent = "";
     render();
@@ -67,7 +69,19 @@ for (const [id, d, m] of [
   ["half", 0, 6],
 ]) {
   el(id).onclick = () => {
+    if (
+      m &&
+      !confirm(
+        "Long advances can skip city decisions. Unanswered issues reduce support. Continue?",
+      )
+    )
+      return;
+    selected = null;
     advance(state, d, m);
+    if (page === "Map" && state.local.deadline) {
+      mode = null;
+      window.scrollTo(0, 0);
+    }
     commit();
   };
 }
@@ -142,6 +156,7 @@ function render() {
   const s = state;
   el("setup").hidden = !!s;
   el("game").hidden = !s;
+  layout(s);
   if (!s) return;
   el("nation").textContent = s.country;
   el("president").textContent = "Leader · " + s.leader;
@@ -154,6 +169,7 @@ function render() {
     .forEach((b) => b.classList.toggle("active", page === b.textContent));
   const view = el("view"),
     f = fiscal(s);
+  if (page === "Map") cityPanel(s);
   if (page === "Overview")
     view.innerHTML =
       stats([
@@ -258,6 +274,7 @@ function render() {
   if (el("partner"))
     el("partner").onchange = (e) => {
       partner = e.target.value;
+      focusPartner = true;
       render();
     };
   view.querySelectorAll("[data-action]").forEach(
@@ -307,6 +324,7 @@ try {
 } catch {
   blocked = true;
   state = null;
+  selected = null;
   el("start").disabled = true;
   el("storage").textContent =
     "Cannot read this browser save. Original storage left untouched.";

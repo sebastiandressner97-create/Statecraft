@@ -9,16 +9,31 @@
   <body>
     <header>
       <h1>STATECRAFT</h1>
-      <p>NATIONAL GOVERNMENT SIMULATOR</p>
+      <nav hidden>
+        <button>Map</button> <button>Overview</button><button>Budget</button
+        ><button>Politics</button><button>World</button><button>Journal</button>
+      </nav>
     </header>
 
     <main>
+      <div id="atlas">
+        <svg
+          id="earth"
+          aria-label="Interactive political map"
+          preserveAspectRatio="none"
+        ></svg>
+        <div id="pins"></div>
+        <div id="mapTools">
+          <button id="home">⌖ Centre</button
+          ><button id="globe">World map</button
+          ><button id="plus" aria-label="Zoom in">+</button
+          ><button id="minus" aria-label="Zoom out">−</button>
+        </div>
+        <small id="key"></small>
+      </div>
       <section id="setup">
         <h2>Take Office</h2>
-        <p>
-          Choose a country and lead your first four-year term. Starting figures
-          are illustrative scenarios.
-        </p>
+        <p>Select a nation on the map or from the list.</p>
         <label for="country">Select your country</label>
         <select id="country">
           <option>United Kingdom</option>
@@ -38,6 +53,7 @@
           <option>Canada</option>
         </select>
 
+        <div id="preview"></div>
         <label for="leader">Leader name</label>
         <input id="leader" placeholder="Enter your name" />
         <button id="start">Take Office</button>
@@ -51,21 +67,18 @@
           </div>
           <strong id="date"></strong>
         </div>
-        <nav>
-          <button>Overview</button><button>Budget</button
-          ><button>Politics</button><button>World</button
-          ><button>Journal</button>
-        </nav>
-        <section class="row">
+
+        <div id="brief">
           <div>
-            <b>Cabinet briefing</b>
-            <div id="report" role="status"></div>
+            <div>
+              <div id="report" role="status"></div>
+            </div>
+            <small id="actions"></small>
           </div>
-          <small id="actions"></small>
-        </section>
+        </div>
         <div id="view"></div>
-        <section>
-          <h3>Presidential Command Centre</h3>
+        <section id="notes">
+          <h3>Cabinet notes</h3>
           <textarea
             id="decision"
             aria-label="Instruction"
@@ -79,19 +92,23 @@
         </section>
         <button id="reset">Start New Game</button>
         <footer>
-          <b>Advance time</b><button id="week">One Week</button
+          <button id="week">One Week →</button
           ><button id="month">One Month</button
           ><button id="half">Six Months</button>
         </footer>
       </div>
-      <p id="storage" role="alert"></p>
-      <details>
-        <summary>Connection status</summary>
-        All simulation runs locally. <button id="check">Check server</button>
-        <span id="serverStatus"></span>
-      </details>
+      <aside>
+        <p id="storage" role="alert"></p>
+        <details>
+          <summary>Connection status</summary>
+          All simulation runs locally. <button id="check">Check server</button>
+          <span id="serverStatus"></span>
+        </details>
+      </aside>
     </main>
     <script src="engine.js"></script>
+    <script src="land.js"></script>
+    <script src="map.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

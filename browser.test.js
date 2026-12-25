@@ -15,6 +15,8 @@ async function test() {
         hasTouch: width < 500,
       });
       const errors = [];
+      p.on("dialog", (d) => d.accept());
+      p.setDefaultTimeout(4000);
       p.on("pageerror", (e) => errors.push(e.message));
       await p.route("**/*", (route) => {
         const url = new URL(route.request().url());
@@ -87,11 +89,23 @@ async function test() {
       assert.ok(s.history.includes("Instruction: Build schools"));
       assert.ok(s.series.length > 30);
       await check();
-      p.on("dialog", (d) => d.accept());
+      await p.getByText("Journal", { exact: true }).click();
       await p.click("#reset");
       await p.fill("#leader", "New");
       await p.click("#start");
       assert.equal(await p.locator("#nation").innerText(), "United Kingdom");
+      assert.equal(await p.locator("#earth .playable").count(), 15);
+      await p.click(".pin.urgent");
+      await p.click("#build");
+      await p.reload();
+      assert.ok((await p.innerText("#view")).includes("In progress"));
+      await p.click("#globe");
+      await p.click('.pin[aria-label="Brazil"]');
+      assert.equal(await p.inputValue("#partner"), "Brazil");
+      await p.getByText("Map", { exact: true }).click();
+      await p.click("#plus");
+      await p.click("#home");
+      await check();
       assert.deepEqual(errors, []);
       console.log("Passed", width);
       await p.close();

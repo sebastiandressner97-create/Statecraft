@@ -246,3 +246,366 @@ footer {
     font-size: 25px;
   }
 }
+[hidden] {
+  display: none !important;
+}
+:root {
+  --panel: #13252e;
+  --line: #32454c;
+  --gold: #f5cd83;
+}
+body {
+  background: #09171f;
+  font-size: 15px;
+}
+header,
+main {
+  max-width: 1600px;
+  padding: 12px 22px;
+}
+header {
+  justify-content: space-between;
+}
+nav {
+  margin: 0;
+  border: 0;
+}
+nav button {
+  padding: 6px 15px;
+}
+main {
+  padding-bottom: 95px;
+}
+main:not(.mapped) {
+  max-width: 960px;
+}
+.mapped {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 365px;
+  gap: 16px;
+  align-items: start;
+}
+#atlas {
+  position: sticky;
+  top: 10px;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  height: calc(100dvh - 173px);
+  min-height: 465px;
+  background:
+    linear-gradient(#49879b14 1px, transparent 1px),
+    linear-gradient(90deg, #49879b14 1px, transparent 1px),
+    radial-gradient(ellipse, #184254, #0a2433);
+  background-size:
+    42px 42px,
+    42px 42px,
+    cover;
+}
+#earth {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+#earth path {
+  fill: #28424b;
+  stroke: #54707a;
+  stroke-width: 0.75;
+  vector-effect: non-scaling-stroke;
+  fill-rule: evenodd;
+}
+#earth .playable {
+  fill: #42615f;
+  cursor: pointer;
+  stroke: #86a29c;
+}
+#earth .Trading {
+  fill: #237f76;
+}
+#earth .Sanctioned {
+  fill: #964944;
+}
+#earth .foreign {
+  fill: #457dad;
+}
+#earth .own {
+  fill: #ad8645;
+  stroke: #ffdf97;
+  stroke-width: 1.65;
+}
+#earth .playable:hover {
+  filter: brightness(1.18);
+}
+#mapTools,
+#key {
+  position: absolute;
+  left: 12px;
+  z-index: 5;
+}
+#mapTools {
+  top: 6px;
+}
+#mapTools button,
+#key {
+  background: #081822eb;
+  border: 1px solid #52717b;
+  color: #e7f3f5;
+  box-shadow: 0 3px 10px #00101855;
+}
+#key {
+  bottom: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+button.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+}
+.pin i {
+  font: 18px/1 system-ui;
+  color: #96ead8;
+  text-shadow: 0 0 4px #00111b;
+  -webkit-text-stroke: 1px #032632;
+}
+.pin span {
+  position: absolute;
+  top: 90%;
+  background: #091821ee;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #0003;
+}
+.pin.picked,
+.pin:hover {
+  z-index: 3;
+  outline: 1px solid white;
+  border-radius: 50%;
+  background: #ffffff26;
+}
+.pin.urgent i {
+  color: #ff9362;
+  font-size: 24px;
+}
+.pin.urgent span {
+  color: #ffbe92;
+}
+#setup,
+#game {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+#setup {
+  align-self: center;
+  padding: 24px;
+}
+#preview,
+#brief,
+.city {
+  margin: 12px 0;
+  padding: 13px;
+  background: #142731;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+#brief {
+  font-size: 13px;
+}
+#actions,
+.deadline {
+  color: var(--gold);
+  font-weight: 600;
+}
+#nation {
+  margin: 0;
+  font-size: 23px;
+}
+#president,
+#date {
+  font-size: 12px;
+}
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #a9c3c9;
+}
+.hud b {
+  font-size: 17px;
+  display: block;
+  color: var(--mint);
+}
+.city button,
+.city select,
+#partner {
+  width: 100%;
+  margin: 4px 0;
+  text-align: left;
+}
+.city button small {
+  display: block;
+  font-weight: 400;
+}
+.city h3 {
+  font: 23px Georgia;
+  margin: 7px 0;
+}
+.city select {
+  margin-bottom: 12px;
+}
+.city button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#build {
+  background: #1b4945;
+  border-color: #408479;
+}
+.mapped .grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mapped article {
+  padding: 8px;
+}
+.mapped article strong {
+  font-size: 17px;
+}
+footer {
+  background: #0c1b24;
+}
+aside {
+  grid-column: 1/-1;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+aside p,
+details {
+  margin: 0;
+  padding: 4px;
+  background: transparent;
+  border: none;
+}
+@media (max-width: 850px) {
+  header,
+  main {
+    padding: 9px;
+    gap: 4px;
+  }
+  header {
+    justify-content: center;
+  }
+  h1 {
+    font-size: 18px;
+  }
+  nav {
+    width: 100%;
+  }
+  nav button {
+    font-size: 12px;
+    padding: 4px 1px;
+    min-height: 38px;
+  }
+  nav button + button {
+    margin: 0;
+  }
+  main {
+    padding-bottom: 110px;
+  }
+  .mapped {
+    display: block;
+  }
+  #atlas {
+    position: relative;
+    top: 0;
+    min-height: 0;
+    height: clamp(265px, 39dvh, 420px);
+    margin-bottom: 10px;
+  }
+  #setup {
+    margin: auto;
+    padding: 14px;
+  }
+  #mapTools button {
+    font-size: 12px;
+    padding: 4px 9px;
+    min-height: 35px;
+  }
+  #key {
+    font-size: 10px;
+    bottom: 6px;
+  }
+  #brief {
+    margin: 6px 0;
+    padding: 7px;
+  }
+  .city {
+    margin: 6px 0;
+  }
+  #game > .row {
+    gap: 3px;
+  }
+  #nation {
+    font-size: 19px;
+  }
+  .pin span {
+    font-size: 10px;
+  }
+}
+nav button {
+  flex: 1 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 850px) {
+  nav button {
+    font-size: clamp(10px, 3.25vw, 13px);
+  }
+  #atlas {
+    height: clamp(250px, 35dvh, 400px);
+  }
+  #report {
+    font-size: 12px;
+  }
+  #key {
+    left: auto;
+    right: 4px;
+    padding: 2px 4px;
+  }
+  #mapTools {
+    top: 0;
+    left: 5px;
+  }
+}
+#pins.global .pin {
+  width: 15px;
+  height: 15px;
+  min-height: 15px;
+}
+#pins.global .pin i {
+  font-size: 13px;
+}
+#pins.global span {
+  pointer-events: none;
+}
+#pins.global .picked {
+  z-index: 1;
+}
+#pins.global .pin:hover {
+  z-index: 4;
+}

@@ -39,3 +39,24 @@ for (const c of Object.keys(profiles)) {
   assert.deepEqual(JSON.parse(JSON.stringify(game)), game);
   console.log(c, game.gdp.toFixed(), (game.debt / game.gdp).toFixed(2));
 }
+const { districts, respond, places } = require("./engine");
+for (const name of Object.keys(profiles)) {
+  const s = create(name);
+  assert.equal(places[name].length, 4);
+  const a = districts(s),
+    c = a.cities[a.index],
+    cash = s.cash;
+  assert.ok(respond(s, true));
+  assert.ok(s.cash < cash);
+  assert.ok(!respond(s, false));
+  advance(s, 7 * 6, 0);
+  assert.equal(c.projects, 1);
+  assert.equal(c.work, null);
+  advance(s, 14, 0);
+  assert.ok(a.deadline);
+  assert.ok(respond(s, true));
+  advance(s, 7 * 8, 0);
+  assert.ok(a.deadline);
+  advance(s, 28, 0);
+  assert.ok(s.events.some((e) => e.message.includes("went unresolved")));
+}
