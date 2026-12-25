@@ -1,296 +1,97 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Statecraft</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #0b1220;
-  color: #e5eaf2;
-  font-family: Arial, sans-serif;
-}
-header {
-  padding: 22px;
-  background: #142238;
-  border-bottom: 1px solid #34445d;
-}
-h1 { color: #e8c879; margin: 0; }
-main {
-  max-width: 800px;
-  margin: auto;
-  padding: 16px;
-}
-section {
-  background: #152238;
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 16px;
-}
-input, select, textarea, button {
-  width: 100%;
-  padding: 13px;
-  margin: 7px 0;
-  border: 1px solid #41516b;
-  border-radius: 8px;
-  font-size: 16px;
-}
-input, select, textarea {
-  background: #0b1220;
-  color: white;
-}
-button {
-  background: #e8c879;
-  color: #111827;
-  font-weight: bold;
-  cursor: pointer;
-}
-textarea { min-height: 110px; }
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.stat {
-  padding: 14px;
-  background: #0b1220;
-  border-radius: 8px;
-}
-.stat strong {
-  display: block;
-  color: #e8c879;
-  margin-top: 8px;
-}
-small { color: #aab8cd; }
-[hidden] { display: none !important; }
-#report { white-space: pre-wrap; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Statecraft</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>STATECRAFT</h1>
+      <p>NATIONAL GOVERNMENT SIMULATOR</p>
+    </header>
 
-<header>
-<h1>STATECRAFT</h1>
-<p>Global Leadership Simulator</p>
-</header>
+    <main>
+      <section id="setup">
+        <h2>Take Office</h2>
+        <p>
+          Choose a country and lead your first four-year term. Starting figures
+          are illustrative scenarios.
+        </p>
+        <label for="country">Select your country</label>
+        <select id="country">
+          <option>United Kingdom</option>
+          <option>United States</option>
+          <option>Pakistan</option>
+          <option>Afghanistan</option>
+          <option>China</option>
+          <option>India</option>
+          <option>Russia</option>
+          <option>Germany</option>
+          <option>France</option>
+          <option>Saudi Arabia</option>
+          <option>Turkey</option>
+          <option>Japan</option>
+          <option>Iran</option>
+          <option>Brazil</option>
+          <option>Canada</option>
+        </select>
 
-<main>
+        <label for="leader">Leader name</label>
+        <input id="leader" placeholder="Enter your name" />
+        <button id="start">Take Office</button>
+      </section>
 
-<section id="setup">
-<h2>Take Office</h2>
-<label for="country">Select your country</label>
-<select id="country">
-<option>United Kingdom</option>
-<option>United States</option>
-<option>Pakistan</option>
-<option>Afghanistan</option>
-<option>China</option>
-<option>India</option>
-<option>Russia</option>
-<option>Germany</option>
-<option>France</option>
-<option>Saudi Arabia</option>
-<option>Turkey</option>
-<option>Japan</option>
-<option>Iran</option>
-<option>Brazil</option>
-<option>Canada</option>
-</select>
-
-<label for="leader">Leader name</label>
-<input id="leader" placeholder="Enter your name">
-<button onclick="startGame()">Take Office</button>
-</section>
-
-<div id="game" hidden>
-
-<section>
-<h2 id="nation"></h2>
-<p id="president"></p>
-<p id="date"></p>
-<small>Development prototype</small>
-</section>
-
-<section>
-<h2>National Dashboard</h2>
-<div class="grid">
-<div class="stat">GDP<strong>Pending</strong></div>
-<div class="stat">Population<strong>Pending</strong></div>
-<div class="stat">Treasury<strong>Pending</strong></div>
-<div class="stat">Foreign Reserves<strong>Pending</strong></div>
-<div class="stat">National Debt<strong>Pending</strong></div>
-<div class="stat">Military<strong>Pending</strong></div>
-<div class="stat">Inflation<strong>Pending</strong></div>
-<div class="stat">Unemployment<strong>Pending</strong></div>
-</div>
-</section>
-
-<section>
-<h2>Government Briefing</h2>
-<p id="report"></p>
-</section>
-
-<section>
-<h2>Presidential Command Centre</h2>
-<textarea id="decision"
-placeholder="Ask your advisers a question or issue a government instruction..."></textarea>
-
-<button onclick="submitDecision()">Submit Instruction</button>
-
-<h3>Advance Time</h3>
-<button onclick="advance(7,0)">One Week</button>
-<button onclick="advance(0,1)">One Month</button>
-<button onclick="advance(0,6)">Six Months</button>
-</section>
-
-<section>
-<h2>Decision History</h2>
-<div id="history"></div>
-</section>
-
-<section>
-<button onclick="resetGame()">Start New Game</button>
-</section>
-
-</div>
-</main>
-
-<script>
-let state = null;
-
-function save() {
-  localStorage.setItem("statecraft", JSON.stringify(state));
-}
-
-function startGame() {
-  const leader = document.getElementById("leader").value.trim();
-
-  if (!leader) {
-    alert("Please enter your leader name.");
-    return;
-  }
-
-  state = {
-    country: document.getElementById("country").value,
-    leader: leader,
-    date: new Date().toISOString(),
-    history: [],
-    report: "Welcome to office. Your government awaits your instructions. The AI and national data services have not yet been connected."
-  };
-
-  save();
-  render();
-}
-
-function render() {
-  document.getElementById("setup").hidden = !!state;
-  document.getElementById("game").hidden = !state;
-
-  if (!state) return;
-
-  document.getElementById("nation").textContent = state.country;
-  document.getElementById("president").textContent = "Leader: " + state.leader;
-  document.getElementById("date").textContent =
-    new Date(state.date).toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    });
-
-  document.getElementById("report").textContent = state.report;
-
-  const history = document.getElementById("history");
-  history.replaceChildren();
-
-  state.history.slice().reverse().forEach(entry => {
-    const p = document.createElement("p");
-    p.textContent = entry;
-    history.appendChild(p);
-  });
-}
-
-function submitDecision() {
-  const box = document.getElementById("decision");
-  const decision = box.value.trim();
-
-  if (!decision) return;
-
-  state.history.push("Instruction: " + decision);
-  state.report = "Your instruction has been recorded. AI analysis will become available once the secure backend is connected.";
-
-  box.value = "";
-  save();
-  render();
-}
-
-function advance(days, months) {
-  const date = new Date(state.date);
-
-  if (months) {
-    const day = date.getDate();
-    date.setDate(1);
-    date.setMonth(date.getMonth() + months);
-    const last = new Date(
-      date.getFullYear(),
-      date.getMonth() + 1, 0
-    ).getDate();
-    date.setDate(Math.min(day, last));
-  }
-
-  date.setDate(date.getDate() + days);
-  state.date = date.toISOString();
-
-  state.history.push(
-    "Time advanced: " + (months ? months + " month(s)" : days + " days")
-  );
-
-  state.report = "The simulation date has advanced. Economic and geopolitical outcomes require the simulation backend.";
-
-  save();
-  render();
-}
-
-function resetGame() {
-  if (confirm("Start a new game and erase this saved game?")) {
-    localStorage.removeItem("statecraft");
-    state = null;
-    render();
-  }
-}
-
-try {
-  state = JSON.parse(localStorage.getItem("statecraft"));
-} catch {
-  state = null;
-}
-
-render();
-</script>
-<div id="serverStatus" style="padding:10px;
-text-align:center;font-size:12px;color:orange;">
-Connecting to server...
-</div>
-
-<script>
-const serverStatus = document.getElementById("serverStatus");
-
-fetch("https://proud-band-410a.sebastiandressner97.workers.dev/")
-.then(response => {
-  if (!response.ok) throw new Error("Offline");
-  return response.json();
-})
-.then(data => {
-  if (data.status !== "Backend online")
-    throw new Error("Offline");
-  serverStatus.textContent = "● Server Online";
-  serverStatus.style.color = "#22c55e";
-})
-.catch(() => {
-  serverStatus.textContent = "● Server Offline";
-  serverStatus.style.color = "#ef4444";
-});
-</script>
-</body>
+      <div id="game" hidden>
+        <div class="row">
+          <div>
+            <h2 id="nation"></h2>
+            <span id="president"></span>
+          </div>
+          <strong id="date"></strong>
+        </div>
+        <nav>
+          <button>Overview</button><button>Budget</button
+          ><button>Politics</button><button>World</button
+          ><button>Journal</button>
+        </nav>
+        <section class="row">
+          <div>
+            <b>Cabinet briefing</b>
+            <div id="report" role="status"></div>
+          </div>
+          <small id="actions"></small>
+        </section>
+        <div id="view"></div>
+        <section>
+          <h3>Presidential Command Centre</h3>
+          <textarea
+            id="decision"
+            aria-label="Instruction"
+            placeholder="Record an instruction or question for your cabinet…"
+          ></textarea>
+          <small
+            >Free text goes into the journal. Use Budget and World to enact
+            policy.</small
+          >
+          <button id="submit">Submit Instruction</button>
+        </section>
+        <button id="reset">Start New Game</button>
+        <footer>
+          <b>Advance time</b><button id="week">One Week</button
+          ><button id="month">One Month</button
+          ><button id="half">Six Months</button>
+        </footer>
+      </div>
+      <p id="storage" role="alert"></p>
+      <details>
+        <summary>Connection status</summary>
+        All simulation runs locally. <button id="check">Check server</button>
+        <span id="serverStatus"></span>
+      </details>
+    </main>
+    <script src="engine.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>
