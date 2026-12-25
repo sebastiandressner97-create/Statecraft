@@ -268,15 +268,29 @@ try {
 
 render();
 </script>
+<div id="serverStatus" style="padding:10px;
+text-align:center;font-size:12px;color:orange;">
+Connecting to server...
+</div>
+
 <script>
+const serverStatus = document.getElementById("serverStatus");
+
 fetch("https://proud-band-410a.sebastiandressner97.workers.dev/")
-  .then(response => response.json())
-  .then(data => {
-    alert(data.game + ": " + data.status);
-  })
-  .catch(() => {
-    alert("Server connection failed");
-  });
+.then(response => {
+  if (!response.ok) throw new Error("Offline");
+  return response.json();
+})
+.then(data => {
+  if (data.status !== "Backend online")
+    throw new Error("Offline");
+  serverStatus.textContent = "● Server Online";
+  serverStatus.style.color = "#22c55e";
+})
+.catch(() => {
+  serverStatus.textContent = "● Server Offline";
+  serverStatus.style.color = "#ef4444";
+});
 </script>
 </body>
 </html>
